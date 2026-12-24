@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Для Лизы ♡ Беброс-почта</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900;1000&display=swap');
+*{box-sizing:border-box}
+body{overflow-x:hidden;margin:0;color:#513330;background:linear-gradient(#bfe9ff,#fffce6 73%);font:700 20px Nunito,'Segoe UI',sans-serif;text-align:center}
+svg{display:block;overflow:visible}
+#scene{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.land{position:absolute;width:100%;height:43%;bottom:0}
+.cloud{position:absolute;width:clamp(120px,22vw,390px);animation:drift 10s ease-in-out infinite alternate}
+@keyframes drift{to{translate:22px 4px}}
+header{position:absolute;top:clamp(15px,4vh,45px);left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;font-size:21px;font-weight:1000}
+header div{display:flex;align-items:center;gap:9px}
+header svg{width:32px;height:32px}
+#score{background:#ffffffdb;box-shadow:0 4px #7bb4cf38;border-radius:35px;padding:10px 19px;gap:7px}
+#score svg{width:26px;height:26px;color:#eddae0;transition:.3s}
+#score .lit{color:#ff557c;animation:pop .4s}
+main{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:85px 14px 36px}
+h1{font-size:clamp(38px,min(6vw,8.4svh),87px);letter-spacing:-.04em;font-weight:1000;line-height:1.13;margin:0;text-shadow:0 4px #fff9}
+p{text-wrap:balance;margin:1.5svh auto 0;font-size:clamp(17px,2.6svh,25px);line-height:1.38;letter-spacing:-.02em}
+button{border:none;background:none;cursor:pointer;font:inherit;color:inherit;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid #794599;outline-offset:6px}
+#pup{position:relative;width:min(94vw,58svh,580px);margin:1svh 0 2.5svh;user-select:none}
+#pup>svg{width:100%}
+#head{transform-origin:210px 210px;animation:breathe 3s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(4px) rotate(2deg)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.7s infinite}
+@keyframes blink{0%,94%,98%,100%{scale:1}96%{scale:1 .06}}
+#action{display:flex;align-items:center;justify-content:center;gap:17px;background:#ff6083;color:white;font-size:clamp(20px,3svh,28px);font-weight:1000;padding:15px 40px;border-radius:50px;box-shadow:0 6px #cf4064,0 11px 20px #89483132,inset 0 3px #ffffff42;transition:.16s}
+#action:hover{translate:0 -3px;background:#ff5077}
+#action:active{translate:0 4px;box-shadow:0 2px #cf4064}
+#action svg{width:1em}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,20px);margin:4svh auto}
+.tile{width:min(27vw,20svh,166px);aspect-ratio:.86;border-radius:18%;background:#ff96af;border:5px solid white;box-shadow:0 6px #d86480,0 10px 15px #44303022;display:grid;place-items:center;transition:.22s;color:#fff4ee}
+.tile svg{width:58%;grid-area:1/1}
+.tile svg+svg,.open svg:first-child{visibility:hidden}
+.open svg+svg{visibility:visible}
+.open{background:#fffaf0;box-shadow:0 6px #e6caaa;transform:rotate(3deg)}
+.match{background:#ecffe0;box-shadow:0 6px #91be70;transform:scale(.94)}
+[hidden]{display:none!important}
+#note{background:#fffcf4;border:7px solid white;border-radius:30px;box-shadow:0 8px #f6d4bd,0 18px 48px #68402f24;padding:32px clamp(15px,4vw,48px);transform:rotate(-2deg);width:min(94vw,560px);animation:pop .6s}
+#note h1{font-size:clamp(34px,6svh,55px);color:#e6446b}
+#note p{font-size:clamp(17px,2.65svh,23px)}
+#note b{display:block;margin-top:18px;font: bold 30px 'Comic Sans MS',cursive}
+.final #pup{width:min(48vw,25svh);margin:10px 0}
+.final #action{font-size:18px;padding:11px 25px}
+@keyframes pop{from{opacity:0;scale:.6}65%{scale:1.06}}
+.float{position:fixed;pointer-events:none;color:#ff537c;font-size:32px;font-weight:1000;animation:float 1.25s ease-out forwards;z-index:3}
+@keyframes float{to{translate:var(--x) -155px;opacity:0;rotate:18deg}}
+@media(max-width:620px){
+header{font-size:16px}header svg{width:25px}#score{padding:7px 12px;gap:4px}#score svg{width:21px;height:21px}
+h1{font-size:clamp(35px,10.6vw,54px)}p{font-size:clamp(16px,4.7vw,21px)}
+#pup{margin:4svh 0}#action{padding:15px 29px}.cloud{width:36vw}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.float{display:none}}
+@media(max-height:700px){.final{padding:73px 14px 18px}.final #pup{width:20svh}#note{padding:16px 13px}#note p{margin-top:8px;font-size:16px}#note b{margin-top:8px;font-size:24px}#pup{margin:1svh 0 2svh}}</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="heart" viewBox="0 0 40 40"><path fill="currentColor" d="M20 37C17 35 1 24 1 13C1 2 14-1 20 9C26-1 39 2 39 13Q39 23 20 37"/><path d="M7 14Q7 9 12 9" stroke="#fff" opacity=".58" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="paw" viewBox="0 0 40 40" fill="currentColor"><ellipse cx="6" cy="17" rx="4.7" ry="6.6" transform="rotate(-24 6 17)"/><ellipse cx="14" cy="9" rx="4.7" ry="6.6"/><ellipse cx="26" cy="9" rx="4.7" ry="6.6"/><ellipse cx="34" cy="17" rx="4.7" ry="6.6" transform="rotate(24 34 17)"/><path d="M20 18C13 18 2 31 9 36C13 39 16 36 20 36S27 39 31 36C38 31 27 18 20 18"/></symbol>
+<symbol id="cloud" viewBox="0 0 260 100"><path fill="#fffdf7" d="M25 92C-6 91-5 60 30 60Q36 25 79 38C100-21 183-6 187 45Q222 34 231 65C263 60 271 92 240 92Z"/></symbol>
+<g id="flower"><path d="M0 0Q-2 16 3 31Q-22 26-18 17Q-7 14 2 29Q9 12 21 15Q22 25 3 31" fill="#6ba660"/><path d="M-7-8C-12-29 12-29 8-8C27-19 30 5 11 4C29 20 5 29 0 10C-6 28-28 17-11 4C-32 5-23-20-7-8" fill="#fffdf4"/><circle r="8" fill="#ffc34c"/></g>
+</defs></svg>
+<div id="scene">
+<svg class="cloud" style="left:-4%;top:19%" viewBox="0 0 260 100"><use href="#cloud"/></svg>
+<svg class="cloud" style="right:-5%;top:10%;animation-delay:-6s" viewBox="0 0 260 100"><use href="#cloud"/></svg>
+<svg class="cloud" style="right:17%;top:39%;width:11vw" viewBox="0 0 260 100"><use href="#cloud"/></svg>
+<svg class="cloud" style="left:19%;top:6%;width:8vw" viewBox="0 0 260 100"><use href="#cloud"/></svg>
+<svg class="land" viewBox="0 0 1400 400" preserveAspectRatio="none">
+<path fill="#aedc91" d="M0 10Q240-15 820 245L0 400Z"/>
+<path fill="#9fd99a" d="M1400 0Q1100-10 530 219L1400 400Z"/>
+<path fill="#ccef9f" d="M0 172Q620-9 1400 152V400H0Z"/>
+<path fill="#b9e58b" d="M0 254Q370 260 685 344Q1210 199 1400 196V400H0Z"/>
+</svg></div>
+<header><div><svg viewBox="0 0 40 40" style="rotate:-18deg"><use href="#paw"/></svg>Беброс-почта</div><div id="score" role="img" aria-label="Собрано 0 из 3 сердечек"></div></header>
+<main>
+<section id="intro" aria-live="polite"><h1>Привет, Лиза!</h1><p>Я Беброс! Принёс тебе письмо от Вити.<br>Только я растерял сердечки… Поможешь?</p></section>
+<div id="grid" hidden></div>
+<article id="note" hidden tabindex="-1"><h1>Лиза, я тебя<br>очень люблю!</h1><p>Обожаю, что мы можем увидеть маленького толстенького щенка и в один голос сказать «БЕБРОС!»</p><p>Я хочу ещё миллион таких глупых и счастливых моментов с тобой.</p><p>А сейчас очень хочу тебя обнять.</p><b>Твой Витя <span style="color:#ff557c">♥</span></b></article>
+<button id="pup" aria-label="Погладить Беброса">
+<svg viewBox="0 0 420 340" aria-hidden="true">
+<ellipse cx="210" cy="315" rx="157" ry="19" fill="#69964b" opacity=".29"/>
+<g color="#ff587c">
+<use href="#heart" x="19" y="106" width="38" height="38" transform="rotate(-21 38 125)"/>
+<use href="#heart" x="356" y="70" width="43" height="43" transform="rotate(19 378 92)"/>
+<use href="#heart" x="375" y="131" width="22" height="22" transform="rotate(-12 386 142)"/>
+</g>
+<path fill="#ffbf3e" stroke="#fff9dc" stroke-width="2" d="M47 196q2 18 15 21q-13 3-15 21q-3-18-15-21q12-3 15-21M371 205q2 14 12 16q-10 2-12 16q-2-14-12-16q10-2 12-16M166 23q2 12 10 14q-8 2-10 14q-2-12-10-14q8-2 10-14"/>
+<g stroke="#49312c" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round" fill="#fff5df">
+<path d="M126 198C45 257 74 318 144 318H282C356 318 369 228 284 192Z"/>
+<g id="foot">
+<path d="M127 318C68 343 46 259 87 252C119 246 145 307 127 318Z"/>
+<g stroke="none" fill="#ef9a95" transform="rotate(-27 96 289)"><use href="#paw" x="76" y="269" width="40" height="40" color="#f79795"/></g></g><use href="#foot" transform="translate(420) scale(-1 1)"/>
+<rect x="134" y="218" width="152" height="99" rx="10" fill="#fffaf4"/>
+<path d="M139 312L210 256L281 312" stroke="#efbcad" stroke-width="3"/>
+<path d="M137 226L203 274Q210 279 217 274L283 226" fill="#ffe4dc" stroke-width="4"/>
+<use href="#heart" width="40" height="40" x="190" y="250" color="#ff5279" stroke="#c73c59" stroke-width="2"/>
+<g id="hand"><path d="M109 243C98 263 116 284 145 277C173 269 163 231 130 232"/><path d="M142 276l-1-10m-13 10-1-9" stroke-width="3.5"/></g>
+<use href="#hand" transform="translate(420) scale(-1 1)"/>
+<g id="head">
+<g id="ear"><path d="M86 132C55 106 54 11 89 9C126 6 161 75 153 94Z" fill="#62463e"/><path d="M95 112C75 87 73 32 91 31C111 31 130 74 131 93Z" fill="#ffa8aa" stroke-width="4"/></g>
+<use href="#ear" transform="translate(420) scale(-1 1)"/>
+<path id="face" d="M210 59C289 56 333 85 339 145C370 211 303 236 210 235C117 236 50 211 81 145C87 85 131 56 210 59Z"/>
+<clipPath id="mask"><use href="#face"/></clipPath>
+<g clip-path="url(#mask)" stroke="none">
+<path fill="#f3d9b8" d="M55 155Q81 223 210 221T365 155V250H55Z"/>
+<path fill="#62463e" d="M235 50C217 86 237 169 274 179Q329 195 349 124V42Z"/>
+<path fill="#62463e" d="M71 130Q142 118 159 50H70Z"/>
+</g>
+<use href="#face" fill="none"/>
+<g stroke="none" fill="#ffaaa4"><ellipse cx="116" cy="179" rx="23" ry="12"/><ellipse cx="304" cy="179" rx="23" ry="12"/></g>
+<path d="M108 176l-3 6m14-6-3 6m187-6-3 6m14-6-3 6" stroke="#ed7e80" stroke-width="3"/>
+<path d="M135 111q7-6 15-4" fill="none"/><path d="M270 107q8-2 15 4" stroke="#fdd7b0"/>
+<g id="eyes" stroke-width="3.5">
+<g id="ball"><ellipse cx="147" cy="146" rx="20" ry="22" fill="#291c1d"/><path d="M133 153Q147 164 161 153Q149 176 133 153" fill="#95644c" stroke="none"/><g stroke="none" fill="white"><circle r="7" cx="141" cy="137"/><circle r="3" cx="155" cy="151"/></g></g>
+<g class="eye"><use href="#ball" transform="translate(126)"/></g></g>
+<path d="M193 189C190 225 230 225 227 189" fill="#ff8291" stroke-width="4"/>
+<path d="M210 194v10" stroke="#d05262" stroke-width="3"/>
+<path fill="#fff5df" d="M210 155C150 146 160 219 210 189C260 219 270 146 210 155" stroke-width="4"/>
+<path d="M210 187v-16"/>
+<path fill="#302122" d="M190 160C187 146 233 146 230 160Q228 172 210 176Q192 172 190 160Z"/>
+<path d="M201 157l9-1" stroke="#977f73" stroke-width="4"/>
+<path d="M199 97q11-6 22 0m-16-12q5-3 10 0" fill="none" stroke="#eacdab" stroke-width="4"/>
+</g></g></svg></button>
+<button id="action"><span>Конечно!</span><svg viewBox="0 0 28 28"><path d="M3 14h21m-9-9 9 9-9 9" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</main>
+<script>
+const $=s=>document.querySelector(s),pup=$('#pup'),action=$('#action'),grid=$('#grid'),intro=$('#intro'),score=$('#score'),note=$('#note')
+const icon=(name,color='inherit')=>`<svg aria-hidden="true" viewBox="0 0 40 40" style="color:${color}"><use href="#${name}"/></svg>`
+score.innerHTML=icon('heart').replace('style="color:inherit"','').repeat(3)
+$('#ball').classList.add('eye')
+for(let i=0;i<64;i++){
+ const x=(i*37.42)%100,y=(i*13.39+7*Math.sin(i*21.3)+29)%29
+ if(Math.abs(x-50)<17 || (innerWidth<650&&Math.abs(x-50)<32))continue
+ const flower=i%3===0, size=(flower?23:14)*(1.55-y/35)
+ $('#scene').insertAdjacentHTML('beforeend',`<svg viewBox="-25 -25 50 55" style="position:absolute;width:${size}px;bottom:${y}%;left:${x}%;rotate:${i%2?15:-18}deg">${flower?'<use href="#flower"/>':'<path d="M-19 0L-5 16L4-12M10 15L23 2" fill="none" stroke="#90c975" stroke-width="9" stroke-linecap="round"/>'}</svg>`)
+}
+function hearts(el,n=7){
+ const r=el.getBoundingClientRect()
+ for(let i=0;i<n;i++){
+ let h=document.createElement('span')
+ h.className='float';h.textContent='♥';h.setAttribute('aria-hidden','true')
+ h.style.cssText=`top:${r.top+r.height*.46}px;left:${r.left+r.width*.5-12}px;--x:${Math.random()*240-120}px;animation-delay:${i*.055}s`
+ document.body.append(h);setTimeout(()=>h.remove(),3000)
+ }}
+let pets=0
+pup.onclick=()=>{
+ hearts(pup,4)
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)pup.animate([{transform:'rotate(-5deg)'},{transform:'translateY(-13px) rotate(5deg)'},{transform:'none'}],390)
+ let h=document.createElement('span');h.className='float';h.style.cssText='color:#613d33;--x:0px;left:calc(50% - 55px);top:'+ (pup.getBoundingClientRect().top+70)+'px'
+ h.textContent=['Хрю!','Гав!','Ещё!'][pets++%3];document.body.append(h);setTimeout(()=>h.remove(),1500)
+}
+let step=0,count=0,first,busy=false
+const start=intro.innerHTML
+action.onclick=()=>{
+ if(step===2){
+ step=0;count=0;note.hidden=true;intro.hidden=false;intro.innerHTML=start
+ $('main').className='';$('#action span').textContent='Конечно!'
+ for(const h of score.children)h.classList.remove('lit')
+ score.setAttribute('aria-label','Собрано 0 из 3 сердечек');return
+ }
+ if(step===1){
+ step=2;intro.hidden=true;note.hidden=false;$('main').className='final'
+ $('#action span').textContent='Ещё раз';note.focus();hearts(note,20);return
+ }
+ step=1;pup.hidden=action.hidden=true;grid.hidden=false;grid.replaceChildren()
+ intro.innerHTML='<h1>Найди три пары</h1><p>Открывай по две карточки.<br>За каждую пару получишь сердечко!</p>'
+ const deck=[0,1,2,0,1,2]
+ for(let i=5;i;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ deck.forEach((v,i)=>{
+ const b=document.createElement('button'),label='Карточка '+(i+1)
+ b.className='tile';b.setAttribute('aria-label',label);b.dataset.value=v
+ b.innerHTML=icon('paw')+[icon('heart','#ff557c'),'<svg viewBox="-30 -30 60 60"><circle r="27" fill="#ffce65"/><use href="#flower" transform="translate(0 1) scale(.91)"/></svg>',icon('paw','#865442')][v]
+ grid.append(b)
+ b.onclick=()=>{
+ if(busy||b.classList.contains('open'))return
+ b.classList.add('open');b.setAttribute('aria-label',['Сердце','Ромашка','Лапка'][v])
+ if(!first){first=b;return}
+ const a=first;first=null
+ if(a.dataset.value!==b.dataset.value){
+ busy=true;setTimeout(()=>{for(let c of [a,b]){c.classList.remove('open');c.setAttribute('aria-label','Карточка '+(Array.from(grid.children).indexOf(c)+1))}busy=false},800);return
+ }
+ for(let c of [a,b]){c.classList.add('match');c.disabled=true}
+ hearts(b);score.children[count++].classList.add('lit');score.setAttribute('aria-label','Собрано '+count+' из 3 сердечек')
+ if(count===3)setTimeout(()=>{
+ grid.hidden=true;pup.hidden=action.hidden=false
+ intro.innerHTML='<h1>Ура, все нашлись!</h1><p>Спасибо, Лиза! Держи письмо.<br>Я его немножко обслюнявил…</p>'
+ $('#action span').textContent='Открыть письмо';action.focus();hearts(pup)
+ },850)
+ }
+ })
+ grid.firstChild.focus()
+}
+</script></html>
+
