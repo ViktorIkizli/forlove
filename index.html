@@ -56,7 +56,33 @@ h1{font-size:clamp(35px,10.6vw,54px)}p{font-size:clamp(16px,4.7vw,21px)}
 #pup{margin:4svh 0}#action{padding:15px 29px}.cloud{width:36vw}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.float{display:none}}
-@media(max-height:700px){.final{padding:73px 14px 18px}.final #pup{width:20svh}#note{padding:16px 13px}#note p{margin-top:8px;font-size:16px}#note b{margin-top:8px;font-size:24px}#pup{margin:1svh 0 2svh}}</style>
+@media(max-height:700px){.final{padding:73px 14px 18px}.final #pup{width:20svh}#note{padding:16px 13px}#note p{margin-top:8px;font-size:16px}#note b{margin-top:8px;font-size:24px}#pup{margin:1svh 0 2svh}}
+#home{background:white;border-radius:32px;padding:10px 17px;box-shadow:0 4px #7bb4cf38;font-size:17px}
+#choices{display:flex;gap:18px;width:min(94vw,640px)}
+#choices button{flex:1;display:flex;align-items:center;text-align:left;gap:14px;background:#fffaf4;border:4px solid white;padding:14px;border-radius:26px;box-shadow:0 6px #e9b79e,0 13px 20px #61482b24;font-weight:1000;font-size:22px;transition:.18s}
+#choices button+button{background:#fff1f6;box-shadow:0 6px #df91aa,0 13px 20px #61482b24}
+#choices small{display:block;color:#80534d;font-weight:800;font-size:15px}
+#choices svg{width:58px;flex:none}
+#choices button:after{content:'›';margin-left:auto;font-size:32px;color:#ce526e}
+@media(hover:hover){#choices button:hover,.bloom:hover{translate:0 -5px}}
+#choices button:active,.bloom:active{scale:.95}
+.menu #pup,.gift #pup{width:min(79vw,47svh,485px);margin:2svh auto 3svh}
+#garden{display:grid;grid-template-columns:repeat(3,1fr);gap:1svh 3vw;margin:3svh auto 0}
+.bloom{width:min(26vw,17svh,138px);transition:.2s}
+.bloom svg{width:100%;filter:drop-shadow(0 5px 0 #668d502b)}
+.bloom:disabled{opacity:.22;scale:.7;cursor:default}
+#basket{display:flex;gap:7px;margin:2svh 0}
+#basket svg{width:min(13vw,7svh);background:#ffffffbb;border:3px solid white;border-radius:50%;box-shadow:0 4px #57784638}
+#basket svg.filled{animation:pop .4s}
+.gift #letter{display:none}
+@media(max-width:620px){
+#choices{flex-direction:column;max-width:340px;gap:14px}
+#choices button{padding:8px 14px;font-size:20px;border-radius:22px}
+#choices svg{width:47px}
+.menu #pup{width:min(78vw,40svh)}
+.menu{padding:70px 12px 25px}
+}
+</style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="heart" viewBox="0 0 40 40"><path fill="currentColor" d="M20 37C17 35 1 24 1 13C1 2 14-1 20 9C26-1 39 2 39 13Q39 23 20 37"/><path d="M7 14Q7 9 12 9" stroke="#fff" opacity=".58" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
 <symbol id="paw" viewBox="0 0 40 40" fill="currentColor"><ellipse cx="6" cy="17" rx="4.7" ry="6.6" transform="rotate(-24 6 17)"/><ellipse cx="14" cy="9" rx="4.7" ry="6.6"/><ellipse cx="26" cy="9" rx="4.7" ry="6.6"/><ellipse cx="34" cy="17" rx="4.7" ry="6.6" transform="rotate(24 34 17)"/><path d="M20 18C13 18 2 31 9 36C13 39 16 36 20 36S27 39 31 36C38 31 27 18 20 18"/></symbol>
@@ -74,10 +100,10 @@ h1{font-size:clamp(35px,10.6vw,54px)}p{font-size:clamp(16px,4.7vw,21px)}
 <path fill="#ccef9f" d="M0 172Q620-9 1400 152V400H0Z"/>
 <path fill="#b9e58b" d="M0 254Q370 260 685 344Q1210 199 1400 196V400H0Z"/>
 </svg></div>
-<header><div><svg viewBox="0 0 40 40" style="rotate:-18deg"><use href="#paw"/></svg>Беброс-почта</div><div id="score" role="img" aria-label="Собрано 0 из 3 сердечек"></div></header>
-<main>
+<header><div id="brand"><svg viewBox="0 0 40 40" style="rotate:-18deg"><use href="#paw"/></svg>Беброс-почта</div><button hidden id="home">‹ Меню</button><div hidden id="score" role="img" aria-label="Собрано 0 из 3 сердечек"></div></header>
+<main class="menu">
 <section id="intro" aria-live="polite"><h1>Привет, Лиза!</h1><p>Я Беброс! Принёс тебе письмо от Вити.<br>Только я растерял сердечки… Поможешь?</p></section>
-<div id="grid" hidden></div>
+<div id="garden" hidden></div><div id="basket" hidden aria-live="polite"></div><div id="grid" hidden></div>
 <article id="note" hidden tabindex="-1"><h1>Лиза, я тебя<br>очень люблю!</h1><p>Обожаю, что мы можем увидеть маленького толстенького щенка и в один голос сказать «БЕБРОС!»</p><p>Я хочу ещё миллион таких глупых и счастливых моментов с тобой.</p><p>А сейчас очень хочу тебя обнять.</p><b>Твой Витя <span style="color:#ff557c">♥</span></b></article>
 <button id="pup" aria-label="Погладить Беброса">
 <svg viewBox="0 0 420 340" aria-hidden="true">
@@ -93,11 +119,11 @@ h1{font-size:clamp(35px,10.6vw,54px)}p{font-size:clamp(16px,4.7vw,21px)}
 <g id="foot">
 <path d="M127 318C68 343 46 259 87 252C119 246 145 307 127 318Z"/>
 <g stroke="none" fill="#ef9a95" transform="rotate(-27 96 289)"><use href="#paw" x="76" y="269" width="40" height="40" color="#f79795"/></g></g><use href="#foot" transform="translate(420) scale(-1 1)"/>
-<rect x="134" y="218" width="152" height="99" rx="10" fill="#fffaf4"/>
+<g id="letter"><rect x="134" y="218" width="152" height="99" rx="10" fill="#fffaf4"/>
 <path d="M139 312L210 256L281 312" stroke="#efbcad" stroke-width="3"/>
 <path d="M137 226L203 274Q210 279 217 274L283 226" fill="#ffe4dc" stroke-width="4"/>
 <use href="#heart" width="40" height="40" x="190" y="250" color="#ff5279" stroke="#c73c59" stroke-width="2"/>
-<g id="hand"><path d="M109 243C98 263 116 284 145 277C173 269 163 231 130 232"/><path d="M142 276l-1-10m-13 10-1-9" stroke-width="3.5"/></g>
+</g><g id="bouquet"></g><g id="hand"><path d="M109 243C98 263 116 284 145 277C173 269 163 231 130 232"/><path d="M142 276l-1-10m-13 10-1-9" stroke-width="3.5"/></g>
 <use href="#hand" transform="translate(420) scale(-1 1)"/>
 <g id="head">
 <g id="ear"><path d="M86 132C55 106 54 11 89 9C126 6 161 75 153 94Z" fill="#62463e"/><path d="M95 112C75 87 73 32 91 31C111 31 130 74 131 93Z" fill="#ffa8aa" stroke-width="4"/></g>
@@ -124,7 +150,11 @@ h1{font-size:clamp(35px,10.6vw,54px)}p{font-size:clamp(16px,4.7vw,21px)}
 <path d="M201 157l9-1" stroke="#977f73" stroke-width="4"/>
 <path d="M199 97q11-6 22 0m-16-12q5-3 10 0" fill="none" stroke="#eacdab" stroke-width="4"/>
 </g></g></svg></button>
-<button id="action"><span>Конечно!</span><svg viewBox="0 0 28 28"><path d="M3 14h21m-9-9 9 9-9 9" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<nav id="choices" aria-label="Выбери игру">
+<button id="pairs"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-10 32 32)" stroke="#914c45" stroke-width="3" stroke-linejoin="round"><rect x="4" y="12" width="56" height="41" rx="8" fill="#ffdad5"/><path d="M7 50L32 27L57 50" fill="none"/><path d="M6 16L32 36L58 16" fill="#fff5ec"/><use href="#heart" x="19" y="22" width="26" height="26" color="#ff547b" stroke="none"/></g></svg><span>Письмо от Вити<small>Найди три пары</small></span></button>
+<button id="flowers"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57L13 20M32 57L51 20M32 57V12" stroke="#679446" stroke-width="5"/><g transform="translate(16 25) scale(.65)"><use href="#flower"/></g><g transform="translate(46 25) scale(.65)"><use href="#flower"/></g><g transform="translate(31 15) scale(.7)"><use href="#flower"/></g><use href="#heart" x="21" y="39" width="22" height="22" color="#ff547b"/></svg><span>Букет для Лизы<small>Собери пять цветов</small></span></button>
+</nav>
+<button hidden id="action"><span>Конечно!</span><svg viewBox="0 0 28 28"><path d="M3 14h21m-9-9 9 9-9 9" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </main>
 <script>
 const $=s=>document.querySelector(s),pup=$('#pup'),action=$('#action'),grid=$('#grid'),intro=$('#intro'),score=$('#score'),note=$('#note')
@@ -152,15 +182,74 @@ pup.onclick=()=>{
  let h=document.createElement('span');h.className='float';h.style.cssText='color:#613d33;--x:0px;left:calc(50% - 55px);top:'+ (pup.getBoundingClientRect().top+70)+'px'
  h.textContent=['Хрю!','Гав!','Ещё!'][pets++%3];document.body.append(h);setTimeout(()=>h.remove(),1500)
 }
-let step=0,count=0,first,busy=false
+const home=$('#home'),choices=$('#choices'),garden=$('#garden'),basket=$('#basket'),bouquet=$('#bouquet')
+let step=0,count=0,first,busy=false,timer
+function reset(){
+ clearTimeout(timer)
+ step=count=0;first=null;busy=false
+ for(const el of [note,action,grid,garden,basket,score,choices,$('#brand')])el.hidden=true
+ for(const el of [intro,pup,home])el.hidden=false
+ for(const el of [grid,garden,basket,bouquet])el.replaceChildren()
+ document.querySelectorAll('.float').forEach(el=>el.remove())
+ $('main').className=''
+ for(const h of score.children)h.classList.remove('lit')
+ score.setAttribute('aria-label','Собрано 0 из 3 сердечек')
+ window.scrollTo(0,0)
+}
+function menu(){
+ reset()
+ home.hidden=true;choices.hidden=$('#brand').hidden=false
+ $('main').className='menu'
+ intro.innerHTML='<h1>Привет, Лиза!</h1><p>Это я, Беброс! Во что поиграем?</p>'
+}
+home.onclick=()=>{menu();$('#pairs').focus()}
+$('#pairs').onclick=()=>{
+ reset();action.hidden=score.hidden=false
+ intro.innerHTML=start;$('#action span').textContent='Конечно!';action.focus()
+}
+const colors=['#ff759e','#fffdf4','#ba95ff','#ffab60','#ffcee1','#7cdafa']
+function blossom(i){
+ return '<g stroke="#784733" stroke-width="1.6" fill="'+colors[i%6]+'">'+
+ Array.from({length:6},(_,k)=>'<ellipse cy="-13" rx="9" ry="12" transform="rotate('+k*60+')"/>').join('')+
+ '<circle r="10" fill="#ffd45c"/><path d="M-5-3l2-2" stroke="white" stroke-width="3" stroke-linecap="round"/></g>'
+}
+function gardenGame(){
+ reset();pup.hidden=true;garden.hidden=basket.hidden=false
+ intro.innerHTML='<h1>Букет для Лизы</h1><p>Выбери пять цветочков, которые тебе нравятся.</p>'
+ const picked=[]
+ basket.innerHTML='<svg viewBox="-30 -30 60 60" aria-hidden="true"><use href="#paw" x="-14" y="-14" width="28" height="28" color="#c7d7a9"/></svg>'.repeat(5)
+ const flowers=[0,1,2,3,4,5,0,1,2]
+ for(let i=8;i;i--){const j=Math.floor(Math.random()*(i+1));[flowers[i],flowers[j]]=[flowers[j],flowers[i]]}
+ flowers.forEach((v,i)=>{
+ const b=document.createElement('button')
+ b.className='bloom'
+ b.setAttribute('aria-label',['Розовый','Белый','Сиреневый','Оранжевый','Нежно-розовый','Голубой'][v]+' цветок '+(i+1))
+ b.innerHTML='<svg viewBox="-36 -32 72 77" aria-hidden="true"><ellipse cy="38" rx="25" ry="5" fill="#6ba660" opacity=".3"/><path d="M0 39V14M0 38Q-20 38-23 23Q-6 22 0 38Q5 21 24 22Q20 38 0 38" fill="#89cb64" stroke="#4b8c48" stroke-width="3"/>'+blossom(v)+'</svg>'
+ garden.append(b)
+ b.onclick=()=>{
+ if(picked.length>=5||b.disabled)return
+ b.disabled=true;hearts(b,3)
+ const slot=basket.children[picked.length]
+ slot.innerHTML=blossom(v);slot.classList.add('filled');picked.push(v)
+ basket.setAttribute('aria-label','Собрано '+picked.length+' из 5 цветов')
+ if(picked.length===5)timer=setTimeout(()=>{
+ garden.hidden=basket.hidden=true;pup.hidden=action.hidden=false
+ $('main').className='gift'
+ intro.innerHTML='<h1>Это тебе, Лиза!</h1><p>Я понюхал каждый. Все пять пахнут счастьем!<br>А Витя просил передать, что очень тебя любит ♥</p>'
+ const spots=[[151,223],[210,202],[269,223],[181,249],[239,249]]
+ bouquet.innerHTML='<path d="M129 223L191 314H229L291 223Z" fill="#ffcfaf"/>'+spots.map(([x,y],k)=>'<g transform="translate('+x+' '+y+') scale(1.33)">'+blossom(picked[k])+'</g>').join('')+'<path d="M174 285L244 285L229 314H191Z" fill="#ffeac9"/><use href="#heart" x="191" y="275" width="38" height="38" color="#ff557c" stroke="none"/>'
+ $('#action span').textContent='Собрать ещё';step=3;action.focus();hearts(pup,14)
+ },650)
+ }
+ })
+ garden.firstChild.focus()
+}
+$('#flowers').onclick=gardenGame
+
 const start=intro.innerHTML
 action.onclick=()=>{
- if(step===2){
- step=0;count=0;note.hidden=true;intro.hidden=false;intro.innerHTML=start
- $('main').className='';$('#action span').textContent='Конечно!'
- for(const h of score.children)h.classList.remove('lit')
- score.setAttribute('aria-label','Собрано 0 из 3 сердечек');return
- }
+ if(step===3)return gardenGame()
+ if(step===2)return $('#pairs').click()
  if(step===1){
  step=2;intro.hidden=true;note.hidden=false;$('main').className='final'
  $('#action span').textContent='Ещё раз';note.focus();hearts(note,20);return
@@ -180,11 +269,11 @@ action.onclick=()=>{
  if(!first){first=b;return}
  const a=first;first=null
  if(a.dataset.value!==b.dataset.value){
- busy=true;setTimeout(()=>{for(let c of [a,b]){c.classList.remove('open');c.setAttribute('aria-label','Карточка '+(Array.from(grid.children).indexOf(c)+1))}busy=false},800);return
+ busy=true;timer=setTimeout(()=>{for(let c of [a,b]){c.classList.remove('open');c.setAttribute('aria-label','Карточка '+(Array.from(grid.children).indexOf(c)+1))}busy=false},800);return
  }
  for(let c of [a,b]){c.classList.add('match');c.disabled=true}
  hearts(b);score.children[count++].classList.add('lit');score.setAttribute('aria-label','Собрано '+count+' из 3 сердечек')
- if(count===3)setTimeout(()=>{
+ if(count===3)timer=setTimeout(()=>{
  grid.hidden=true;pup.hidden=action.hidden=false
  intro.innerHTML='<h1>Ура, все нашлись!</h1><p>Спасибо, Лиза! Держи письмо.<br>Я его немножко обслюнявил…</p>'
  $('#action span').textContent='Открыть письмо';action.focus();hearts(pup)
@@ -193,5 +282,6 @@ action.onclick=()=>{
  })
  grid.firstChild.focus()
 }
+menu()
 </script></html>
 
