@@ -82,6 +82,33 @@ h1{font-size:clamp(35px,10.6vw,54px)}p{font-size:clamp(16px,4.7vw,21px)}
 .menu #pup{width:min(78vw,40svh)}
 .menu{padding:70px 12px 25px}
 }
+#choices{flex-wrap:wrap}
+#choices #winter{flex:1 0 100%;background:#494785;color:#fff;box-shadow:0 6px #302f64,0 13px 20px #61482b24}
+#winter small,#choices #winter:after{color:#ffe5bd}
+.menu #pup{width:min(65vw,37svh,405px)}
+@media(max-width:620px){#choices #winter{flex:auto}.menu #pup{width:min(58vw,31svh)}}
+body.snow{background:linear-gradient(#252851,#595687 65%,#9385af);color:#fffaf0;min-height:100svh}
+.snow #scene{display:none}
+.snow header{top:14px;color:#403758}
+.snow main{padding:68px 12px 24px}
+#trip{width:min(100%,560px);margin:auto}
+#trip h1{font-size:clamp(27px,6.8vw,42px);text-shadow:none;letter-spacing:-.025em}
+#trip p{font-size:clamp(16px,2.4svh,20px);margin:10px auto;max-width:470px}
+#tripArt{position:relative;width:min(100%,60svh);margin:16px auto;border-radius:26px;box-shadow:0 8px 26px #19133345;background:#333460}
+#tripArt>svg{width:100%;border-radius:inherit;overflow:hidden}
+#tripArt button{position:absolute;transform:translate(-50%,-50%);width:14%;aspect-ratio:1;min-width:40px;border:2px dashed #fff8cc;border-radius:50%;background:#fff2}
+#tripArt button:hover{background:#ffdf7955}
+#tripArt button:focus-visible{outline-color:white}
+#tripControls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:12px auto}
+#tripControls button,#tripNext{padding:11px 17px;border-radius:24px;font-size:17px;font-weight:900;color:#413450;background:#fff9ed;box-shadow:0 4px #d1b4cc}
+#tripControls button[aria-pressed=true]{background:#ffdc95;box-shadow:0 4px #e59867}
+#tripNext{background:#ffb5c9;box-shadow:0 4px #cc7396;min-width:170px;margin:5px auto}
+#tripSkip{display:block;margin:17px auto 0;color:#fff3dc;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#chapter{color:#ffe7b5;font-size:15px;margin-bottom:6px;letter-spacing:.04em}
+#trip .letterText{background:#fff8e9;color:#513330;padding:16px;border-radius:22px;box-shadow:0 5px #eac1b2}
+#trip .letterText p{margin:6px auto}
+#trip .fresh{animation:pop .4s;transform-origin:center;transform-box:fill-box}
+@media(max-height:700px){#tripArt{width:min(95%,49svh);margin:10px auto}#tripControls button{padding:10px;font-size:15px}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="heart" viewBox="0 0 40 40"><path fill="currentColor" d="M20 37C17 35 1 24 1 13C1 2 14-1 20 9C26-1 39 2 39 13Q39 23 20 37"/><path d="M7 14Q7 9 12 9" stroke="#fff" opacity=".58" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
@@ -102,6 +129,13 @@ h1{font-size:clamp(35px,10.6vw,54px)}p{font-size:clamp(16px,4.7vw,21px)}
 </svg></div>
 <header><div id="brand"><svg viewBox="0 0 40 40" style="rotate:-18deg"><use href="#paw"/></svg>Беброс-почта</div><button hidden id="home">‹ Меню</button><div hidden id="score" role="img" aria-label="Собрано 0 из 3 сердечек"></div></header>
 <main class="menu">
+<section id="trip" hidden>
+<div id="chapter"></div><h1 tabindex="-1" id="tripTitle"></h1>
+<div id="tripArt"></div>
+<div id="tripStory" aria-live="polite"></div>
+<div id="tripControls"></div>
+<button id="tripNext"></button><button id="tripSkip">Сразу прочитать записку от Вити</button>
+</section>
 <section id="intro" aria-live="polite"><h1>Привет, Лиза!</h1><p>Я Беброс! Принёс тебе письмо от Вити.<br>Только я растерял сердечки… Поможешь?</p></section>
 <div id="garden" hidden></div><div id="basket" hidden aria-live="polite"></div><div id="grid" hidden></div>
 <article id="note" hidden tabindex="-1"><h1>Лиза, я тебя<br>очень люблю!</h1><p>Обожаю, что мы можем увидеть маленького толстенького щенка и в один голос сказать «БЕБРОС!»</p><p>Я хочу ещё миллион таких глупых и счастливых моментов с тобой.</p><p>А сейчас очень хочу тебя обнять.</p><b>Твой Витя <span style="color:#ff557c">♥</span></b></article>
@@ -151,6 +185,7 @@ h1{font-size:clamp(35px,10.6vw,54px)}p{font-size:clamp(16px,4.7vw,21px)}
 <path d="M199 97q11-6 22 0m-16-12q5-3 10 0" fill="none" stroke="#eacdab" stroke-width="4"/>
 </g></g></svg></button>
 <nav id="choices" aria-label="Выбери игру">
+<button id="winter"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="45" cy="16" r="13" fill="#ffdb83"/><path fill="#cb835f" d="M10 33L31 13L53 33V55H10Z"/><path d="M5 34L31 10L58 34M6 56H57" stroke="#fff9ee" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><use href="#heart" x="20" y="27" width="23" height="23" color="#ffebb4"/></svg><span>Домик для двоих<small>Зимнее приключение с Бебросом</small></span></button>
 <button id="pairs"><svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-10 32 32)" stroke="#914c45" stroke-width="3" stroke-linejoin="round"><rect x="4" y="12" width="56" height="41" rx="8" fill="#ffdad5"/><path d="M7 50L32 27L57 50" fill="none"/><path d="M6 16L32 36L58 16" fill="#fff5ec"/><use href="#heart" x="19" y="22" width="26" height="26" color="#ff547b" stroke="none"/></g></svg><span>Письмо от Вити<small>Найди три пары</small></span></button>
 <button id="flowers"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 57L13 20M32 57L51 20M32 57V12" stroke="#679446" stroke-width="5"/><g transform="translate(16 25) scale(.65)"><use href="#flower"/></g><g transform="translate(46 25) scale(.65)"><use href="#flower"/></g><g transform="translate(31 15) scale(.7)"><use href="#flower"/></g><use href="#heart" x="21" y="39" width="22" height="22" color="#ff547b"/></svg><span>Букет для Лизы<small>Собери пять цветов</small></span></button>
 </nav>
@@ -185,6 +220,9 @@ pup.onclick=()=>{
 const home=$('#home'),choices=$('#choices'),garden=$('#garden'),basket=$('#basket'),bouquet=$('#bouquet')
 let step=0,count=0,first,busy=false,timer
 function reset(){
+ document.body.classList.remove('snow')
+ $('#trip').hidden=true
+ if(location.hash==='#winter')history.replaceState(null,'',location.href.split('#')[0])
  clearTimeout(timer)
  step=count=0;first=null;busy=false
  for(const el of [note,action,grid,garden,basket,score,choices,$('#brand')])el.hidden=true
@@ -282,6 +320,177 @@ action.onclick=()=>{
  })
  grid.firstChild.focus()
 }
-menu()
+function winterTrip(){
+ const trip=$('#trip'),art=$('#tripArt'),story=$('#tripStory'),controls=$('#tripControls'),next=$('#tripNext'),skip=$('#tripSkip')
+ const pages=[
+ ['Секретная экспедиция','Лиза, это Беброс. Витя попросил отвести тебя в одно уютное место. Я уже собрался. Осталось выбрать шарфик!','В путь'],
+ ['Тропинка в снегу','Я знаю короткую дорогу! Правда, у меня короткие лапки… Зажжём фонарики по пути?','К домику'],
+ ['Снежный сосед','У двери нужен сторож. Слепим такого, чтобы охранял нас от всяких глупостей.','Познакомиться поближе'],
+ ['Как его назовём?','Сторож на месте. На вид серьёзный, а в кармане у него три печенья.','Зайти в домик'],
+ ['Тёплые огоньки','Я дотянулся только до нижней лампочки. Поможешь зажечь остальные?','На кухню'],
+ ['Какао для Лизы','Я сварил тебе какао в самой большой кружке. Добавляй что хочешь!','Забрать кружку'],
+ ['Гнездо из пледов','Тут есть целых три пледа. Какой берём? Обещаю оставить тебе хотя бы половину.','Посмотреть в окно'],
+ ['Наше созвездие','Коснись звёздочек в любом порядке, и увидишь, что я загадал.','Заглянуть под подушку'],
+ ['Письмо под подушкой','Я тут кое-что припрятал. Если на уголке следы зубов, то это… в общем, открывай.','Открыть записку'],
+ ['Лиза, я рядом ♥','','В меню']
+ ]
+ const lamps=[[53,202],[147,174],[247,151],[335,130]]
+ const bulbs=[[44,45],[106,68],[168,81],[232,81],[294,68],[356,45]]
+ const stars=[[200,90],[145,48],[86,69],[91,135],[200,202],[309,135],[314,69],[255,48]]
+ const names=['Пухляш','Сэр Сугроб','Витя-младший']
+ const shades=['#ff7896','#92ddcc','#bda1ff']
+ const circle=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+ const group=(x,y,s,content)=>`<g transform="translate(${x} ${y}) scale(${s})">${content}</g>`
+ const line=(d,c,w)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+ const rect=(x,y,w,h,r,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`
+ const star=(x,y,s)=>group(x,y,s,'<path d="M0-19Q3-3 17 0Q3 3 0 19Q-3 3-17 0Q-3-3 0-19" fill="#ffefac"/>')
+ const sparkle=(x,y)=>circle(x,y,34,'#ffd97826')+circle(x,y,23,'#ffd97845')+star(x,y,1)
+ const heart=(x,y,w)=>`<use href="#heart" x="${x}" y="${y}" width="${w}" height="${w}" color="#ff6c91"/>`
+ const sky=rect(0,0,400,280,0,'url(#dusk)')+circle(351,37,29,'#ffecb322')+circle(351,37,20,'#ffedb9')+
+ Array.from({length:64},(_,i)=>circle((i*97+21)%400,(i*i*31+17*i+11)%230,i%3+0.7,'#ffffffaa')).join('')
+ const snow='<path d="M0 164Q90 126 222 162T400 138V280H0Z" fill="#b9c9ed"/><path d="M0 192Q118 143 272 182T400 154V280H0Z" fill="#edf6ff"/>'
+ const pine=(x,y,s)=>group(x,y,s,'<path fill="#31616e" d="M-6 10V-8H6V10M0-122L-32-66H-21L-45-28H-27L-54 0H54L27-28H45L21-66H32Z"/><path fill="#d8efff" d="M0-122L-28-73Q-18-66-7-78Q3-65 11-75Q22-67 28-73Z M-21-66L-42-32Q-25-24-15-41Q-3-26 13-38Q26-25 41-32L21-66Q23-48 0-48Q-18-49-21-66"/>')
+ const house=(x,y,s)=>group(x,y,s,rect(-78,-89,156,92,5,'#aa5e4d')+'<path fill="#7e4450" d="M-95-80L0-153L95-80Z"/>'+line('M-96-80L0-153L96-80','#f3faff',16)+rect(-18,-56,36,59,6,'#613749')+[-51,51].map(a=>group(a,-43,1,rect(-18,-21,36,42,5,'#ffe193')+line('M0-21V21M-18 0H18','#ad5949',4))).join('')+heart(-12,-114,24))
+ const room=rect(0,0,400,280,0,'#ac6159')+Array.from({length:10},(_,i)=>line('M'+40*i+' 0V280','#995454',3)).join('')+rect(59,13,282,195,14,'#703e48')+group(68,22,.66,sky+snow+pine(68,180,.95)+pine(355,177,.65))+line('M200 20V205M68 106H332','#804550',10)+rect(0,199,400,81,0,'#edb381')+line('M0 202H400','#713d48',7)
+ let page=0,scarf=0,blanket=0,name=0,level=0,marked=new Set(),toppings=new Set()
+ function dog(x,y,s){
+ return group(x,y,s,`<g fill="#fff5df" stroke="#49312c" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="210" cy="272" rx="133" ry="81"/><use href="#foot"/><use href="#foot" transform="translate(420) scale(-1 1)"/><path fill="${shades[scarf]}" d="M112 202Q210 230 308 202Q345 273 252 260L272 308L227 315L211 262Q80 273 112 202Z"/><use href="#head"/></g>`)
+ }
+ function mug(x,y,s){
+ return group(x,y,s,line('M59 3C134-23 119 74 61 66','#fff3db',17)+'<path d="M-77-7Q-74 98-47 98H47Q74 98 77-7Z" fill="#fff3db"/><ellipse cy="-7" rx="77" ry="25" fill="#ffd7b1"/><ellipse cy="-5" rx="69" ry="20" fill="#7e4131"/>'+heart(-24,24,48)+
+ (toppings.has(0)?rect(-44,-25,31,26,7,'#fffaf4')+rect(4,-20,32,25,6,'#fffaf4'):'')+
+ (toppings.has(1)?line('M43-4L72-82','#873a28',14)+line('M44-8L71-81','#ca7143',5):'')+
+ (toppings.has(2)?Array.from({length:18},(_,i)=>circle(i*37%99-50,i*17%22-18,3,['#ff93b9','#ffe282','#a9f6ec'][i%3])).join(''):''))
+ }
+ function draw(){
+ let a=sky+snow+pine(33,183,1.15)+pine(378,170,.8)
+ if(page===0)a+=dog(45,10,.74)
+ if(page===1){
+ a+=house(291,136,.52)+line('M73 290Q259 225 201 201T292 144','#b7cbea',35)+dog(5,206,.2)
+ lamps.forEach(([x,y],i)=>{a+=line(`M${x} ${y}v27`,'#673d4c',6)+circle(x,y,15,marked.has(i)?'#ffcc66':'#485580')+(marked.has(i)?sparkle(x,y):'')})
+ }
+ if(page===2||page===3){
+ a+=house(299,173,.76)+dog(209,143,.37)
+ const n=page===3?4:level
+ if(n>0)a+=circle(126,207,54,'#bfd6ee')+circle(126,202,52,'white')
+ if(n>1)a+=line('M86 147L42 116M163 144L207 119','#7f5041',6)+circle(126,143,45,'#d7eaff')+circle(126,140,43,'white')+circle(126,148,5,'#533345')+circle(126,168,5,'#533345')
+ if(n>2)a+=circle(126,79,38,'#f9fcff')+circle(114,75,4,'#423047')+circle(138,75,4,'#423047')+'<path d="M125 80L157 86L125 91" fill="#fe8e46"/>'+line('M114 94Q126 105 137 95','#423047',3)
+ if(n>3)a+=line('M94 111Q126 125 158 111M148 116L158 148',shades[scarf],15)+line('M91 56H161','#49395b',11)+rect(100,17,52,39,7,'#49395b')
+ }
+ if(page===4)a=room+dog(102,103,.47)+line('M0 20Q200 150 400 20','#422f45',4)+bulbs.map(([x,y],i)=>circle(x,y,13,marked.has(i)?shades[i%3]:'#453656')+(marked.has(i)?sparkle(x,y):'')).join('')
+ if(page===5)a=room+dog(2,85,.42)+mug(235,130,1.29)
+ if([6,8,9].includes(page)){
+ a=room+dog(74,38,.6)+`<path d="M0 214Q80 159 203 194T400 185V280H0Z" fill="${shades[blanket]}"/>`+Array.from({length:11},(_,i)=>line('M'+i*41+' 213l-20 70','#ffffff47',12)).join('')+mug(65,207,.58)
+ if(page===8)a+=group(230,177,.93,rect(0,0,138,86,8,'#fff4e6')+line('M4 5L69 51L134 5','#e3aca1',5)+heart(48,27,42))
+ if(page===9)a+=heart(60,75,40)+heart(290,58,30)+star(333,113,.8)
+ }
+ if(page===7){
+ a=sky+pine(10,285,.93)+pine(390,285,.9)+dog(135,217,.3)
+ stars.forEach(([x,y],i)=>{const j=(i+1)%stars.length;if(marked.has(i)&&marked.has(j))a+=line(`M${x} ${y}L${stars[j].join(' ')}`,'#ffc4d8',5)})
+ stars.forEach(([x,y],i)=>{a+=marked.has(i)?sparkle(x,y):star(x,y,.62)})
+ if(marked.size===8)a+=heart(171,105,58)
+ }
+ art.querySelector('svg')?.remove()
+ art.insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 400 280" aria-hidden="true"><defs><linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#232954"/><stop offset="1" stop-color="#968ac8"/></linearGradient></defs>${a}</svg>`)
+ }
+
+ const say=t=>story.innerHTML='<p>'+t+'</p>'
+ function options(labels,select,active){
+ labels.forEach((text,i)=>{
+ const b=document.createElement('button')
+ b.textContent=text
+ controls.append(b)
+ if(active)b.setAttribute('aria-pressed',active(i))
+ b.onclick=()=>{
+ select(i)
+ if(active)Array.from(controls.children).forEach((el,k)=>el.setAttribute('aria-pressed',active(k)))
+ draw()
+ }
+ })
+ }
+ function show(n){
+ page=n;marked.clear();level=0
+ const [title,message,label]=pages[n]
+ $('#chapter').textContent=n===9?'От Вити для Лизы':'Глава '+(n+1)+' из 9'
+ $('#tripTitle').textContent=title
+ controls.replaceChildren();art.replaceChildren()
+ story.className='';say(message)
+ skip.hidden=n===9
+ next.hidden=false;next.textContent=label
+ next.onclick=()=>n===9?menu():show(n+1)
+ if(n===0)options(['Розовый','Мятный','Сиреневый'],i=>{
+ scarf=i;say(['Теперь я похож на клубничный зефир.','Мятный! Как зубная паста, которую я однажды попробовал.','Сиреневый. Я теперь ночная фиалка на ножках.'][i])
+ },i=>i===scarf)
+ if([1,4,7].includes(n)){
+ const points=n===1?lamps:n===4?bulbs:stars
+ if(n===4)marked.add(2)
+ next.textContent='Зажечь все сразу'
+ const finish=()=>{
+ for(const b of art.querySelectorAll('button'))b.remove()
+ points.forEach((_,i)=>marked.add(i))
+ draw()
+ say(n===1?'А в домике уже греется молоко для какао.':n===4?'Вот теперь уютно. Даже '+names[name]+' с улицы любуется!':'Это наше сердечко. Теперь его видно даже с Луны!')
+ next.textContent=label;next.onclick=()=>show(n+1)
+ next.focus({preventScroll:true})
+ }
+ next.onclick=finish
+ points.forEach(([x,y],i)=>{
+ if(marked.has(i))return
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',(n===1?'Фонарик ':n===4?'Лампочка ':'Звезда ')+(i+1))
+ b.style.left=x/4+'%';b.style.top=y/2.8+'%'
+ b.onclick=()=>{
+ marked.add(i);b.remove()
+ if(marked.size===points.length)return finish()
+ draw()
+ if(marked.size===Math.floor(points.length/2))say(n===1?'По следам видно, что я тут уже ходил. Туда, обратно и ещё раз за варежкой.':n===4?'Я держу провод. Обеими лапами!':'Кажется, я уже узнаю эту фигуру…')
+ }
+ art.append(b)
+ })
+ }
+ if(n===2){
+ const steps=['Скатать большой ком','Добавить пузико','Сделать мордочку','Надеть шляпу']
+ next.textContent=steps[0]
+ next.onclick=()=>{
+ level++;draw()
+ say(['Круглый. Немножко похож на меня.','Так, забираю свои слова обратно. Он гораздо стройнее.','Я хотел отдать ему свою морковку. И даже отдал. Почти целую.','Готов! Шарф у нас теперь одинаковый.'][level-1])
+ next.textContent=steps[level]||label
+ if(level===4)next.onclick=()=>show(3)
+ }
+ }
+ if(n===3)options(names,i=>{name=i;say(['Пухляш торжественно обещает никого не пускать без обнимашек.','Сэр Сугроб заступил на службу. Первое дело — присмотреть за печеньем.','Витя-младший передаёт, что Витя-старший тебя очень любит.'][i])},i=>i===name)
+ if(n===5)options(['Зефирки','Корица','Посыпка'],i=>{
+ if(toppings.has(i))toppings.delete(i);else toppings.add(i)
+ say(toppings.size===3?'Рецепт записал. Назову его «Всё самое вкусное для Лизы».':toppings.size?['Зефирки плавают, как крошечные бебросы в ванне.','Пахнет свежими булочками!','Маленький салют прямо в кружке.'][[...toppings].at(-1)]:'Просто какао. Горячее, я подую.')
+ },i=>toppings.has(i))
+ if(n===6)options(['Клубника','Мята','Лаванда'],i=>{blanket=i;say(['Мягкий, как моё пузико. Можешь проверить.','Тут есть кармашек для замёрзших лапок.','Под этим пледом я засыпаю за три… два… хр-р-р…'][i])},i=>i===blanket)
+ if(n===8){
+ const open=document.createElement('button')
+ open.setAttribute('aria-label','Открыть конверт')
+ open.style.cssText='left:73.5%;top:77%;width:32%;aspect-ratio:1.6;border-radius:10px;border:none;background:transparent'
+ open.onclick=()=>show(9)
+ art.append(open)
+ }
+ if(n===9){
+ story.className='letterText'
+ story.innerHTML='<p>Моя любимая Лизочка!</p><p>Мы с Бебросом очень старались сделать для тебя этот маленький сюрприз. Надеюсь, он подарил тебе хотя бы капельку радости.</p><p>Ты моё самое любимое солнышко, моя маленькая радость и самый дорогой человечек. Я бесконечно счастлив, что у меня есть ты.</p><p>Очень-очень сильно тебя люблю!</p><p>Твой Витя и его маленький помощник Беброс. 🐾❤️</p>'
+ options(['Обнять Беброса'],()=>{hearts(art,10);controls.firstChild.textContent='Обнять ещё раз'})
+ }
+ draw()
+ window.scrollTo(0,0)
+ $('#tripTitle').focus({preventScroll:true})
+ }
+ reset()
+
+ intro.hidden=pup.hidden=true
+ trip.hidden=false
+ document.body.classList.add('snow')
+ skip.onclick=()=>show(9)
+ show(0)
+}
+$('#winter').onclick=winterTrip
+window.addEventListener('hashchange',()=>{if(location.hash==='#winter')winterTrip()})
+if(location.hash==='#winter')winterTrip()
+else menu()
 </script></html>
 
